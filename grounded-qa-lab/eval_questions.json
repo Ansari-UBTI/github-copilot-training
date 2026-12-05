@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "question": "How much does it cost to bring a second checked bag on my flight?",
+    "answer": "A second checked bag costs $45 per flight.",
+    "answerable": true,
+    "sources": ["baggage-rules.md#Checked Baggage"]
+  },
+  {
+    "id": 2,
+    "question": "My suitcase weighs 28 kg and is within the size limit. What extra fee will I pay?",
+    "answer": "A $60 overweight fee applies, since bags weighing 23.1–32 kg incur it.",
+    "answerable": true,
+    "sources": ["baggage-rules.md#Overweight and Oversize Fees"]
+  },
+  {
+    "id": 3,
+    "question": "I booked a Standard fare. How much will it cost to change my flight, and can I change it 2 hours before departure?",
+    "answer": "A Standard fare change costs $75 per traveler plus any fare difference. Changes must be made at least 3 hours before departure, so a change 2 hours before departure is not allowed.",
+    "answerable": true,
+    "sources": ["booking-changes.md#Change Fees by Fare Type"]
+  },
+  {
+    "id": 4,
+    "question": "Can I transfer my booking to another person?",
+    "answer": "Yes, but only on Flex fares. A full name change (transferring a booking to another traveler) costs $120.",
+    "answerable": true,
+    "sources": ["booking-changes.md#Name Corrections"]
+  },
+  {
+    "id": 5,
+    "question": "How many miles do I need for a one-way international award flight, and is there any fee?",
+    "answer": "International award flights start at 35,000 miles one-way, and a $15 booking fee applies to all award redemptions.",
+    "answerable": true,
+    "sources": ["loyalty-program.md#Redeeming Miles"]
+  },
+  {
+    "id": 6,
+    "question": "Which loyalty tier gets lounge access, and how many miles must I earn to reach it?",
+    "answer": "Platinum members get lounge access; the tier requires 100,000+ miles per year.",
+    "answerable": true,
+    "sources": ["loyalty-program.md#Membership Tiers"]
+  },
+  {
+    "id": 7,
+    "question": "If I cancel my trip 10 days before departure, how much of a refund do I get?",
+    "answer": "Cancelling 7–14 days before departure gives a 50% refund, minus a non-refundable $35 processing fee per booking.",
+    "answerable": true,
+    "sources": ["refund-policy.md#Partial Refunds"]
+  },
+  {
+    "id": 8,
+    "question": "How long are travel credits valid, and can I give one to a friend?",
+    "answer": "Travel credits are valid for 18 months from the date of issue. They cannot be transferred to another traveler.",
+    "answerable": true,
+    "sources": ["refund-policy.md#Travel Credits"]
+  },
+  {
+    "id": 9,
+    "question": "Is live chat available on Sundays at 2:00 AM, and what is the largest refund chat agents can handle?",
+    "answer": "Yes, live chat runs 24 hours a day, 7 days a week. Chat agents can handle refunds of up to $2,000; larger requests are escalated to a senior agent within 4 hours.",
+    "answerable": true,
+    "sources": ["support-hours.md#Live Chat"]
+  },
+  {
+    "id": 10,
+    "question": "What is the deadline to file a travel insurance claim, and is there a deductible on the Plus plan?",
+    "answer": "Claims must be submitted within 60 days of the incident. The Plus Cover plan has no deductible.",
+    "answerable": true,
+    "sources": ["travel-insurance.md#Making a Claim"]
+  },
+  {
+    "id": 11,
+    "question": "How much does it cost to choose my seat in advance?",
+    "answer": "I don't know",
+    "answerable": false,
+    "sources": []
+  },
+  {
+    "id": 12,
+    "question": "Is Wi-Fi available on Acme Travel flights?",
+    "answer": "I don't know",
+    "answerable": false,
+    "sources": []
+  },
+  {
+    "id": 13,
+    "question": "What discount do infants under 2 get on airfare?",
+    "answer": "I don't know",
+    "answerable": false,
+    "sources": []
+  },
+  {
+    "id": 14,
+    "question": "Can I rent a car through Acme Travel?",
+    "answer": "I don't know",
+    "answerable": false,
+    "sources": []
+  },
+  {
+    "id": 15,
+    "question": "What should I do if I lose my passport while travelling abroad?",
+    "answer": "I don't know",
+    "answerable": false,
+    "sources": []
+  }
+]
