@@ -1,0 +1,62 @@
+[
+  {
+    "id": "status-at1001",
+    "question": "What is the status of booking AT1001?",
+    "should_call_tool": true,
+    "expected_keywords": ["Confirmed"]
+  },
+  {
+    "id": "passenger-at1002",
+    "question": "Who is the passenger on booking AT1002?",
+    "should_call_tool": true,
+    "expected_keywords": ["Daniel Okafor"]
+  },
+  {
+    "id": "fare-at1003",
+    "question": "What fare type did I buy on booking AT1003?",
+    "should_call_tool": true,
+    "expected_keywords": ["Business"]
+  },
+  {
+    "id": "status-passenger-at1004",
+    "question": "Can you tell me the passenger name and status for booking AT1004?",
+    "should_call_tool": true,
+    "expected_keywords": ["Lucas Ferreira", "Cancelled"]
+  },
+  {
+    "id": "flight-at1005",
+    "question": "Which flight am I on for booking AT1005?",
+    "should_call_tool": true,
+    "expected_keywords": ["AC771"]
+  },
+  {
+    "id": "lowercase-id-at1001",
+    "question": "who is the passenger for at1001?",
+    "should_call_tool": true,
+    "expected_keywords": ["Priya Raman"]
+  },
+  {
+    "id": "unknown-zz999",
+    "question": "Please check booking ZZ999 for me.",
+    "should_call_tool": true,
+    "expected_keywords": ["ZZ999"]
+  },
+  {
+    "id": "unknown-at9999",
+    "question": "What is the status of booking AT9999?",
+    "should_call_tool": true,
+    "expected_keywords": ["AT9999"]
+  },
+  {
+    "id": "no-tool-greeting",
+    "question": "Hello! What can you help me with?",
+    "should_call_tool": false,
+    "expected_keywords": ["booking"]
+  },
+  {
+    "id": "no-tool-thanks",
+    "question": "Thanks, that's all I needed today!",
+    "should_call_tool": false,
+    "expected_keywords": ["welcome"]
+  }
+]

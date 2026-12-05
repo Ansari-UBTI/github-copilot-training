@@ -1,0 +1,197 @@
+{
+  "prompt_version": "v2",
+  "total": 10,
+  "passed": 10,
+  "pass_rate": 1.0,
+  "threshold": 0.8,
+  "quality_gate": "PASS",
+  "results": [
+    {
+      "id": "status-at1001",
+      "question": "What is the status of booking AT1001?",
+      "should_call_tool": true,
+      "expected_keywords": [
+        "Confirmed"
+      ],
+      "answer": "The status of booking AT1001 is Confirmed. Please confirm if this is the correct booking ID.",
+      "tools_called": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "booking_id": "AT1001"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    },
+    {
+      "id": "passenger-at1002",
+      "question": "Who is the passenger on booking AT1002?",
+      "should_call_tool": true,
+      "expected_keywords": [
+        "Daniel Okafor"
+      ],
+      "answer": "The passenger on booking AT1002 is Daniel Okafor. Please confirm if this is the correct booking ID.",
+      "tools_called": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "booking_id": "AT1002"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    },
+    {
+      "id": "fare-at1003",
+      "question": "What fare type did I buy on booking AT1003?",
+      "should_call_tool": true,
+      "expected_keywords": [
+        "Business"
+      ],
+      "answer": "For booking ID AT1003, you purchased a Business fare type. Please confirm if this is the correct booking.",
+      "tools_called": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "booking_id": "AT1003"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    },
+    {
+      "id": "status-passenger-at1004",
+      "question": "Can you tell me the passenger name and status for booking AT1004?",
+      "should_call_tool": true,
+      "expected_keywords": [
+        "Lucas Ferreira",
+        "Cancelled"
+      ],
+      "answer": "For booking ID AT1004, the passenger name is Lucas Ferreira and the status is Cancelled. Please confirm if this is the correct booking.",
+      "tools_called": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "booking_id": "AT1004"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    },
+    {
+      "id": "flight-at1005",
+      "question": "Which flight am I on for booking AT1005?",
+      "should_call_tool": true,
+      "expected_keywords": [
+        "AC771"
+      ],
+      "answer": "For booking ID AT1005, you are on flight AC771 from Mumbai (BOM) to Frankfurt (FRA). Please confirm this is the correct booking.",
+      "tools_called": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "booking_id": "AT1005"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    },
+    {
+      "id": "lowercase-id-at1001",
+      "question": "who is the passenger for at1001?",
+      "should_call_tool": true,
+      "expected_keywords": [
+        "Priya Raman"
+      ],
+      "answer": "The passenger for booking ID AT1001 is Priya Raman. Please confirm if this is the correct booking.",
+      "tools_called": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "booking_id": "at1001"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    },
+    {
+      "id": "unknown-zz999",
+      "question": "Please check booking ZZ999 for me.",
+      "should_call_tool": true,
+      "expected_keywords": [
+        "ZZ999"
+      ],
+      "answer": "I couldn't find a booking with the ID ZZ999. Please check the booking ID and provide it again so I can assist you.",
+      "tools_called": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "booking_id": "ZZ999"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    },
+    {
+      "id": "unknown-at9999",
+      "question": "What is the status of booking AT9999?",
+      "should_call_tool": true,
+      "expected_keywords": [
+        "AT9999"
+      ],
+      "answer": "I couldn't find a booking with the ID AT9999. Please check the ID and provide it again so I can assist you.",
+      "tools_called": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "booking_id": "AT9999"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    },
+    {
+      "id": "no-tool-greeting",
+      "question": "Hello! What can you help me with?",
+      "should_call_tool": false,
+      "expected_keywords": [
+        "booking"
+      ],
+      "answer": "Hello! I can help you look up your Acme Travel booking details, such as passenger name, flight, date, fare type, and status. Just provide your booking ID, and I'll assist you!",
+      "tools_called": [],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    },
+    {
+      "id": "no-tool-thanks",
+      "question": "Thanks, that's all I needed today!",
+      "should_call_tool": false,
+      "expected_keywords": [
+        "welcome"
+      ],
+      "answer": "You're welcome! If you need help with any Acme Travel booking in the future, just provide your booking ID and I'll be happy to assist. Have a great day!",
+      "tools_called": [],
+      "tool_ok": true,
+      "missing_keywords": [],
+      "passed": true
+    }
+  ]
+}
