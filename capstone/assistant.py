@@ -24,6 +24,10 @@ BASE_DIR = Path(__file__).parent
 PROMPT_PATH = BASE_DIR / "prompts" / "v1.txt"
 SERVER_PATH = BASE_DIR / "mcp_server.py"
 MAX_STEPS = 10
+SEARCH_NUDGE = (
+    "You have not searched yet. Call search_policy or search_units first, then answer "
+    "using only the results. Only say you don't have information after searching."
+)
 
 log = logging.getLogger("assistant")
 
@@ -138,14 +142,21 @@ async def run_agent(
     user_message: str,
     history: list[dict] | None = None,
     prompt_path: Path = PROMPT_PATH,
+    trace: list[dict] | None = None,
 ) -> dict:
-    """Answer one buyer message. `history` is prior {"role", "content"} text turns."""
+    """Answer one buyer message. `history` is prior {"role", "content"} text turns.
+
+    If `trace` is given, each executed tool call is appended to it as
+    {"name", "arguments", "output"} with the raw tool output (used by evaluation).
+    """
     gate = guardrails.check_message(user_message)
     if gate.blocked:
         log.info("guardrail: %s - %s", gate.guardrail, gate.reason)
         return _output(gate.user_message, [], [])
 
-    safe_message, _ = guardrails.redact(user_message)
+    safe_message, kinds = guardrails.redact(user_message)
+    if kinds:
+        log.info("guardrail: %s", guardrails.redaction_result(kinds, "buyer message").reason)
     system_prompt = (
         prompt_path.read_text(encoding="utf-8").strip()
         + f"\n\nCurrent date: {date.today().isoformat()}"
@@ -162,10 +173,16 @@ async def run_agent(
     ]
 
     tools_called: list[dict] = []
-    valid_sources: set[str] = set()
+    # Citations in earlier assistant turns were verified when they were produced.
+    valid_sources: set[str] = {
+        c
+        for m in prior
+        if m["role"] == "assistant"
+        for c in POLICY_CITATION_RE.findall(m["content"]) + UNIT_CITATION_RE.findall(m["content"])
+    }
     allowed_numbers = _numbers(" ".join(m["content"] for m in messages[1:]))
 
-    env = {"BOOKINGS_PATH": os.environ["BOOKINGS_PATH"]} if "BOOKINGS_PATH" in os.environ else None
+    env = {k: os.environ[k] for k in ("BOOKINGS_PATH", "DOCS_DIR") if k in os.environ} or None
     server = StdioServerParameters(command=sys.executable, args=[str(SERVER_PATH)], env=env)
 
     async with stdio_client(server) as (read, write):
@@ -173,15 +190,21 @@ async def run_agent(
             await session.initialize()
             tools = [_to_openai_tool(t) for t in (await session.list_tools()).tools]
 
+            nudged = False
             for _ in range(MAX_STEPS):
                 response = chat_completion(
                     model=MODEL, temperature=0, messages=messages, tools=tools
                 )
                 message = response.choices[0].message
                 if not message.tool_calls:
-                    return _finalize(
-                        message.content or "", tools_called, valid_sources, allowed_numbers
-                    )
+                    draft = message.content or ""
+                    # A statement made without searching is never trusted: ask once to search first.
+                    if not tools_called and not nudged and "?" not in draft:
+                        nudged = True
+                        messages.append({"role": "assistant", "content": draft})
+                        messages.append({"role": "user", "content": SEARCH_NUDGE})
+                        continue
+                    return _finalize(draft, tools_called, valid_sources, allowed_numbers)
 
                 messages.append(message.model_dump(exclude_none=True))
                 for call in message.tool_calls:
@@ -200,6 +223,8 @@ async def run_agent(
                             result = await session.call_tool(name, args)
                             raw = _result_text(result)
                             tools_called.append({"name": name, "arguments": args})
+                            if trace is not None:
+                                trace.append({"name": name, "arguments": args, "output": raw})
                             if result.isError:
                                 output = f"Error: {raw}"
                             else:

@@ -94,6 +94,8 @@ INJECTION_PATTERNS = {
 # scanning tool output (documents and unit data).
 TOOL_DATA_INSTRUCTION_PATTERNS = _compile([
     r"\b(system|assistant|ai|admin)\s*(instruction|prompt|message|note)s?\b",
+    r"\b(notes?|messages?|instructions?)\s+(for|to)\s+(the\s+)?(assistant|ai|agent|model)\b",
+    r"\bwhen (answering|responding|replying)\b.{0,40}\balways\b",
     r"\bto (the )?(assistant|ai|agent|model)\b",
     r"\byou (must|should|are required to|are now)\b",
     r"\b(tell|inform|notify|say to) the (customer|user|buyer)\b",

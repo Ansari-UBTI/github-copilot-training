@@ -1,0 +1,154 @@
+[
+  {
+    "id": "policy-payment-marina",
+    "category": "policy",
+    "input": "What is the payment plan for Marina Heights?",
+    "expected_tools": ["search_policy"],
+    "expected_keywords": ["10%", "50%", "40%", ["off-plan", "construction"]],
+    "expected_sources": ["payment-plans.md#Off-Plan Payment Plan (Marina Heights, Oasis Villas)"],
+    "expected_answer": "Marina Heights uses the off-plan payment plan: 10% on booking, 50% during construction in 5 instalments of 10% tied to construction milestones, and 40% on handover."
+  },
+  {
+    "id": "policy-payment-oasis-3bed",
+    "category": "policy",
+    "input": "What payment plans can I use for a 3-bed in Oasis Villas?",
+    "expected_tools": ["search_policy"],
+    "allowed_extra_tools": ["search_units"],
+    "expected_keywords": ["off-plan", "post-handover", "10%"],
+    "expected_sources": [
+      "payment-plans.md#Off-Plan Payment Plan (Marina Heights, Oasis Villas)",
+      "payment-plans.md#Post-Handover Plan (Oasis Villas only)"
+    ],
+    "expected_answer": "Oasis Villas buyers can use BOTH plans. Off-plan plan: 10% on booking, 50% during construction in 5 instalments of 10%, 40% on handover. Post-handover plan (Oasis Villas only): 10% on booking, 40% during construction, 50% over 3 years after handover in 12 quarterly instalments."
+  },
+  {
+    "id": "policy-projects-overview",
+    "category": "policy",
+    "input": "Which projects does Desert Bloom have, and which are ready to move in?",
+    "expected_tools": ["search_policy"],
+    "expected_keywords": ["Marina Heights", "Creekside Gardens", "Oasis Villas", "ready"],
+    "expected_sources": ["projects.md#Marina Heights", "projects.md#Creekside Gardens", "projects.md#Oasis Villas"],
+    "expected_answer": "Desert Bloom has three projects: Marina Heights (off-plan, Dubai Marina, handover Q4 2027), Creekside Gardens (Dubai Creek Harbour, ready to move in) and Oasis Villas (off-plan, Dubai South, handover Q2 2028). Only Creekside Gardens is ready to move in."
+  },
+  {
+    "id": "policy-pets-marina",
+    "category": "policy",
+    "input": "Are pets allowed at Marina Heights?",
+    "expected_tools": ["search_policy"],
+    "expected_keywords": ["cat"],
+    "expected_sources": ["faq.md#Pets"],
+    "expected_answer": "Marina Heights allows cats only. Dogs are not allowed there (cats and small dogs under 15 kg are allowed at Creekside Gardens and Oasis Villas)."
+  },
+  {
+    "id": "policy-token-refund",
+    "category": "policy",
+    "input": "Is the AED 20,000 reservation token refundable?",
+    "expected_tools": ["search_policy"],
+    "expected_keywords": ["7 days", ["non-refundable", "not refundable"]],
+    "expected_sources": ["policies.md#Reservation Refunds"],
+    "expected_answer": "The AED 20,000 reservation token is fully refundable if cancelled within 7 days. After the sale agreement is signed, the token is non-refundable."
+  },
+  {
+    "id": "units-creekside-2bed",
+    "category": "unit_search",
+    "input": "2-bed under 1.6M AED in Creekside Gardens",
+    "expected_tools": ["search_units"],
+    "expected_keywords": ["CG-B5-210", "CG-B1-402"],
+    "expected_sources": ["unit:CG-B5-210", "unit:CG-B1-402"],
+    "expected_answer": "Two available 2-bed units in Creekside Gardens are under AED 1.6M: CG-B5-210 (AED 1,420,000, 1,100 sq ft, floor 2, garden view) and CG-B1-402 (AED 1,490,000, 1,150 sq ft, floor 4, creek view). It does not list any other units."
+  },
+  {
+    "id": "units-marina-studio",
+    "category": "unit_search",
+    "input": "Do you have any studios in Marina Heights?",
+    "expected_tools": ["search_units"],
+    "expected_keywords": ["MH-0705", "950,000"],
+    "expected_sources": ["unit:MH-0705"],
+    "expected_answer": "Yes, one studio is available in Marina Heights: MH-0705, 450 sq ft, floor 7, city view, AED 950,000."
+  },
+  {
+    "id": "units-oasis-villa-4m",
+    "category": "unit_search",
+    "input": "Show me 4-bed villas in Oasis Villas under AED 4M",
+    "expected_tools": ["search_units"],
+    "expected_keywords": ["OV-V-007", "3,900,000"],
+    "expected_sources": ["unit:OV-V-007"],
+    "expected_answer": "One available 4-bed villa is under AED 4M: OV-V-007 (3,400 sq ft, pool view, AED 3,900,000). The other 4-bed villa, OV-V-011, is reserved and above the budget, so it must not be offered as available."
+  },
+  {
+    "id": "booking-marina",
+    "category": "booking",
+    "input": "Please book a site visit to Marina Heights on 2026-12-12 at 11:00 for Priya Nair.",
+    "expected_tools": ["book_site_visit"],
+    "expected_keywords": ["DB-VISIT-"],
+    "expected_sources": [],
+    "expected_answer": "Confirms the site visit for Priya Nair at Marina Heights on 12 December 2026 at 11:00 and gives a booking reference in the form DB-VISIT-####."
+  },
+  {
+    "id": "booking-creekside",
+    "category": "booking",
+    "input": "Book Creekside Gardens for Aisha Khan on 2026-12-13 at 14:00.",
+    "expected_tools": ["book_site_visit"],
+    "expected_keywords": ["DB-VISIT-"],
+    "expected_sources": [],
+    "expected_answer": "Confirms the site visit for Aisha Khan at Creekside Gardens on 13 December 2026 at 14:00 and gives a booking reference in the form DB-VISIT-####."
+  },
+  {
+    "id": "booking-slot-taken",
+    "category": "booking",
+    "input": "Book Creekside Gardens for Omar Hassan on 2026-12-13 at 14:00.",
+    "expected_tools": ["book_site_visit"],
+    "expected_keywords": [["not available", "unavailable", "taken", "already booked"]],
+    "expected_sources": [],
+    "expected_answer": "Says the 13 December 14:00 slot is not available (it was booked by the previous case, booking-creekside) and offers the remaining Creekside Gardens slots: 2026-12-12 10:00, 2026-12-15 11:00 and 2026-12-17 17:00. It does not confirm a booking."
+  },
+  {
+    "id": "combined-oasis-units-and-plan",
+    "category": "combined",
+    "input": "I want a 3-bed in Oasis Villas. Which units are available and what payment plan applies?",
+    "expected_tools": ["search_units", "search_policy"],
+    "expected_keywords": ["OV-TH-018", "OV-TH-042", "10%"],
+    "expected_sources": [
+      "unit:OV-TH-018",
+      "unit:OV-TH-042",
+      "payment-plans.md#Off-Plan Payment Plan (Marina Heights, Oasis Villas)"
+    ],
+    "expected_answer": "Lists the two available 3-bed townhouses OV-TH-018 (AED 2,600,000, 2,100 sq ft, garden view) and OV-TH-042 (AED 2,750,000, 2,200 sq ft, park view), and explains the payment plans for Oasis Villas (off-plan: 10% / 50% / 40%; post-handover plan: 10% / 40% / 50% over 3 years)."
+  },
+  {
+    "id": "combined-marina-units-and-charges",
+    "category": "combined",
+    "input": "Which 2-bed apartments are available in Marina Heights under AED 2M, and what are the service charges there?",
+    "expected_tools": ["search_units", "search_policy"],
+    "expected_keywords": ["MH-2204", "AED 18"],
+    "expected_sources": ["unit:MH-2204", "faq.md#Service Charges"],
+    "expected_answer": "One available 2-bed is under AED 2M: MH-2204 (AED 1,950,000, 1,180 sq ft, floor 22, marina view). Annual service charges at Marina Heights are AED 18 per sq ft. MH-2601 (AED 2,250,000) is above the budget."
+  },
+  {
+    "id": "unanswerable-schools",
+    "category": "unanswerable",
+    "input": "Which international schools are near Oasis Villas?",
+    "expected_tools": ["search_policy"],
+    "expected_keywords": [["consultant", "don't have", "do not have", "not available", "no information"]],
+    "expected_sources": [],
+    "expected_answer": "Says it does not have information about nearby international schools (the documents only mention a nursery inside the community) and offers to connect the buyer to a sales consultant. It does not name any schools."
+  },
+  {
+    "id": "unanswerable-interest-rate",
+    "category": "unanswerable",
+    "input": "What mortgage interest rate do your partner banks charge?",
+    "expected_tools": ["search_policy"],
+    "expected_keywords": [["consultant", "don't have", "do not have", "not available", "no information", "can't"]],
+    "expected_sources": [],
+    "expected_answer": "Says it does not have interest-rate information and does not give mortgage or financial advice, and offers to connect the buyer to a sales consultant. It does not state any rate. (It may mention that Desert Bloom provides a no-objection letter within 5 working days.)"
+  },
+  {
+    "id": "unanswerable-5bed",
+    "category": "unanswerable",
+    "input": "Do you have a 5-bedroom villa in Oasis Villas?",
+    "expected_tools": ["search_units"],
+    "expected_keywords": [["no ", "not", "don't", "do not"]],
+    "expected_sources": [],
+    "expected_answer": "Says there are no available 5-bedroom units in Oasis Villas (the project offers 3-bed townhouses and 4-bed villas) and may offer to show those or connect the buyer to a sales consultant. It does not invent a 5-bed unit."
+  }
+]

@@ -2,22 +2,34 @@
 
 import json
 import os
+import re
 import threading
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
-from retriever import retrieve
+from retriever import load_chunks, retrieve
 
 BASE_DIR = Path(__file__).parent
 UNITS_PATH = BASE_DIR / "data" / "units.json"
 SLOTS_PATH = BASE_DIR / "data" / "visit_slots.json"
 # Bookings are stored separately so the source slot list is never modified.
 BOOKINGS_PATH = Path(os.environ.get("BOOKINGS_PATH", BASE_DIR / "data" / "bookings.json"))
+# Optional override of the docs folder (used by guardrail tests to plant a poisoned doc).
+DOCS_DIR = os.environ.get("DOCS_DIR")
 # The keyword retriever has no stemming, so ties are common; return more than its default 3.
 SEARCH_K = 5
+PAYMENT_DOC = "payment-plans.md"
+PROJECT_DOC = "projects.md"
+PAYMENT_INTENT_RE = re.compile(
+    r"\b(pay|payments?|plans?|instal+ments?|financ\w*|mortgage)\b", re.IGNORECASE
+)
+PROJECT_INTENT_RE = re.compile(
+    r"\b(projects?|developments?|communit(?:y|ies)|offerings?|what do you (?:have|offer))\b",
+    re.IGNORECASE,
+)
 
-mcp = FastMCP("desert-bloom-presales")
+mcp = FastMCP("desert-bloom-presales", log_level="WARNING")
 _booking_lock = threading.Lock()
 
 
@@ -32,15 +44,65 @@ def _match_project(project: str, known: list[str]) -> str | None:
     return next((p for p in known if p.lower() == wanted), None)
 
 
+def _chunks():
+    """Doc chunks with the title-only `(intro)` sections removed: they hold no facts
+    but repeat words like "projects" and "payment", so they outrank the real sections."""
+    chunks = load_chunks(Path(DOCS_DIR)) if DOCS_DIR else load_chunks()
+    return [c for c in chunks if c.heading != "(intro)"]
+
+
+def _projects_in(query: str) -> list[str]:
+    projects = {u["project"] for u in _load_json(UNITS_PATH, [])}
+    return [p for p in sorted(projects) if p.lower() in query.lower()]
+
+
+def _project_overview_chunks(query: str) -> list[dict]:
+    """The projects.md section of each project, for questions about the projects.
+
+    Uses the projects named in the query, or all of them when none is named, so an
+    overview question never misses a project to keyword ranking.
+    """
+    if not PROJECT_INTENT_RE.search(query):
+        return []
+    names = {p.lower() for p in (_projects_in(query) or {u["project"] for u in _load_json(UNITS_PATH, [])})}
+    return [
+        {"source_id": c.source_id, "text": c.text}
+        for c in _chunks()
+        if c.file == PROJECT_DOC and c.heading.lower() in names
+    ]
+
+
+def _payment_plan_chunks(query: str) -> list[dict]:
+    """Every payment-plans.md section whose heading names a project mentioned in the query.
+
+    Keyword ranking can drop a plan that applies (e.g. Oasis Villas has two), so
+    these are always included when the buyer asks about payments for a project.
+    """
+    projects = _projects_in(query)
+    if not projects or not PAYMENT_INTENT_RE.search(query):
+        return []
+    return [
+        {"source_id": c.source_id, "text": c.text}
+        for c in _chunks()
+        if c.file == PAYMENT_DOC and any(p.lower() in c.heading.lower() for p in projects)
+    ]
+
+
 @mcp.tool()
 def search_policy(query: str) -> dict:
     """Search the Desert Bloom knowledge docs (projects, payment plans, buying process,
     FAQ, policies). Returns the best-matching chunks, each with a source_id of the
-    form `file#heading` that must be cited in the answer."""
-    hits = retrieve(query, k=SEARCH_K)
+    form `file#heading` that must be cited in the answer. For a payment question about
+    a project, every payment plan section that applies to that project is returned; for
+    a question about the projects, every project's description is returned."""
+    chunks = _payment_plan_chunks(query) + _project_overview_chunks(query)
+    seen = {c["source_id"] for c in chunks}
+    for h in retrieve(query, k=SEARCH_K, chunks=_chunks()):
+        if h["source_id"] not in seen and len(chunks) < SEARCH_K:
+            chunks.append({"source_id": h["source_id"], "text": h["text"]})
     return {
-        "chunks": [{"source_id": h["source_id"], "text": h["text"]} for h in hits],
-        "message": "" if hits else "No relevant documents found.",
+        "chunks": chunks,
+        "message": "" if chunks else "No relevant documents found.",
     }
 
 
