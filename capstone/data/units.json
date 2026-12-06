@@ -1,0 +1,17 @@
+[
+  {"unit_id": "MH-0705", "project": "Marina Heights", "type": "Studio", "bedrooms": 0, "size_sqft": 450, "floor": 7, "view": "City", "price_aed": 950000, "status": "Available"},
+  {"unit_id": "MH-1203", "project": "Marina Heights", "type": "Apartment", "bedrooms": 1, "size_sqft": 780, "floor": 12, "view": "Marina", "price_aed": 1350000, "status": "Available"},
+  {"unit_id": "MH-1810", "project": "Marina Heights", "type": "Apartment", "bedrooms": 1, "size_sqft": 820, "floor": 18, "view": "Sea", "price_aed": 1480000, "status": "Reserved"},
+  {"unit_id": "MH-2204", "project": "Marina Heights", "type": "Apartment", "bedrooms": 2, "size_sqft": 1180, "floor": 22, "view": "Marina", "price_aed": 1950000, "status": "Available"},
+  {"unit_id": "MH-2601", "project": "Marina Heights", "type": "Apartment", "bedrooms": 2, "size_sqft": 1250, "floor": 26, "view": "Sea", "price_aed": 2250000, "status": "Available"},
+  {"unit_id": "MH-3002", "project": "Marina Heights", "type": "Apartment", "bedrooms": 3, "size_sqft": 1750, "floor": 30, "view": "Sea", "price_aed": 3400000, "status": "Available"},
+  {"unit_id": "CG-B2-104", "project": "Creekside Gardens", "type": "Apartment", "bedrooms": 1, "size_sqft": 760, "floor": 1, "view": "Garden", "price_aed": 1250000, "status": "Available"},
+  {"unit_id": "CG-B3-305", "project": "Creekside Gardens", "type": "Apartment", "bedrooms": 1, "size_sqft": 800, "floor": 3, "view": "Park", "price_aed": 1320000, "status": "Sold"},
+  {"unit_id": "CG-B1-402", "project": "Creekside Gardens", "type": "Apartment", "bedrooms": 2, "size_sqft": 1150, "floor": 4, "view": "Creek", "price_aed": 1490000, "status": "Available"},
+  {"unit_id": "CG-B5-210", "project": "Creekside Gardens", "type": "Apartment", "bedrooms": 2, "size_sqft": 1100, "floor": 2, "view": "Garden", "price_aed": 1420000, "status": "Available"},
+  {"unit_id": "CG-B4-501", "project": "Creekside Gardens", "type": "Apartment", "bedrooms": 3, "size_sqft": 1600, "floor": 5, "view": "Creek", "price_aed": 2150000, "status": "Available"},
+  {"unit_id": "OV-TH-018", "project": "Oasis Villas", "type": "Townhouse", "bedrooms": 3, "size_sqft": 2100, "floor": 0, "view": "Garden", "price_aed": 2600000, "status": "Available"},
+  {"unit_id": "OV-TH-042", "project": "Oasis Villas", "type": "Townhouse", "bedrooms": 3, "size_sqft": 2200, "floor": 0, "view": "Park", "price_aed": 2750000, "status": "Available"},
+  {"unit_id": "OV-V-007", "project": "Oasis Villas", "type": "Villa", "bedrooms": 4, "size_sqft": 3400, "floor": 0, "view": "Pool", "price_aed": 3900000, "status": "Available"},
+  {"unit_id": "OV-V-011", "project": "Oasis Villas", "type": "Villa", "bedrooms": 4, "size_sqft": 3600, "floor": 0, "view": "Park", "price_aed": 4200000, "status": "Reserved"}
+]
